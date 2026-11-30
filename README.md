@@ -1,4 +1,4 @@
-# Cifras (PWA)
+# Cifra Fácil (PWA)
 
 Editor de cifras no formato do modelo (Consolas/Inconsolata, acordes em laranja, seções `[VERSO 1]`, `2x` em vermelho, A4 em 2 colunas) com exportação em **PDF**, transposição de tom e importação de cifras coladas. Site estático (HTML/JS puro), sem build.
 

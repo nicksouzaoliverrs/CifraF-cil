@@ -3,12 +3,12 @@
 
 :root {
   --bg: #f5f1ea; --surface: #fffdf9; --ink: #1d1a16; --muted: #7a7266; --line: #e3dccf;
-  --accent: #ff6600; --accent-ink: #fff; --accent-soft: #fff0e4; --danger: #c1271c;
+  --accent: #1565c0; --accent-ink: #fff; --accent-soft: #e6f0fb; --danger: #c1271c;
   --mono: 'Inconsolata', 'Consolas', 'Courier New', monospace;
   --ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #17140f; --surface: #211d17; --ink: #f2ece1; --muted: #a39a8b; --line: #38312a; --accent-soft: #3a2415; }
+  :root { --bg: #17140f; --surface: #211d17; --ink: #f2ece1; --muted: #a39a8b; --line: #38312a; --accent: #5aa9f5; --accent-ink: #06121f; --accent-soft: #14263d; }
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -23,11 +23,13 @@ button.danger { color: var(--danger); }
 .muted { color: var(--muted); font-size: 13px; }
 .grow { flex: 1; }
 
-.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; padding-top: max(8px, env(safe-area-inset-top)); background: var(--surface); border-bottom: 1px solid var(--line); }
+.top { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; padding-top: max(8px, env(safe-area-inset-top)); background: var(--surface); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 18px; }
-.brand .mark { width: 30px; height: 30px; display: grid; place-items: center; background: var(--accent); color: #fff; border-radius: 8px; font-size: 20px; line-height: 1; }
+.brand .logo { height: 50px; width: auto; display: block; }
+@media (prefers-color-scheme: dark) { .brand .logo { background: #fff; border-radius: 8px; padding: 3px 8px; } }
 .chip { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .chip.on { background: #e1f5e6; color: #1b7a34; }
+@media (prefers-color-scheme: dark) { .chip.on { background: #16331f; color: #7fd69a; } }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 
 .app { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px minmax(360px, 1fr) minmax(420px, 1.15fr); }
@@ -54,7 +56,7 @@ button.danger { color: var(--danger); }
 .tools button, .tools select { padding: 4px 9px; min-height: 32px; font-size: 13px; }
 #secBar button { font-weight: 700; }
 .chordbar { display: flex; gap: 5px; flex-wrap: wrap; }
-.chordbar button { font-family: var(--mono); font-weight: 700; color: var(--accent); padding: 3px 11px; min-height: 30px; font-size: 16px; }
+.chordbar button { font-family: var(--mono); font-weight: 700; color: #ff6600; padding: 3px 11px; min-height: 30px; font-size: 16px; }
 #body { flex: 1; min-height: 160px; resize: none; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font: 16px/1.25 var(--mono); tab-size: 4; white-space: pre; overflow: auto; }
 .foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .share { display: flex; align-items: center; gap: 6px; font-size: 14px; }

@@ -1,13 +1,13 @@
 {
-  "name": "Cifras",
-  "short_name": "Cifras",
+  "name": "Cifra Fácil",
+  "short_name": "Cifra Fácil",
   "description": "Editor de cifras com exportação em PDF",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f1ea",
-  "theme_color": "#ff6600",
+  "background_color": "#ffffff",
+  "theme_color": "#1565c0",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

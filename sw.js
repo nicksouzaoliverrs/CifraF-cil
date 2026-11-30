@@ -1,7 +1,7 @@
-const V = 'cifra-v1';
+const V = 'cifra-v2';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'cifra.js', 'pdf.js', 'cloud.js', 'firebase-config.js',
   'manifest.webmanifest', 'vendor/jspdf.umd.min.js', 'vendor/Inconsolata-Regular.ttf', 'vendor/Inconsolata-Bold.ttf',
-  'icons/icon-192.png', 'icons/icon-512.png'];
+  'icons/logo.png', 'icons/favicon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
