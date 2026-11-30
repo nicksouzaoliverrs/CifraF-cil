@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Só entra quem tem o e-mail cadastrado em /equipe/{email} (você cria pelo console).
+    function team() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/equipe/$(request.auth.token.email));
+    }
+
+    match /equipe/{email} {
+      allow read: if request.auth != null && request.auth.token.email == email;
+      allow write: if false;
+    }
+
+    match /cifras/{id} {
+      allow read: if team();
+      allow create: if team()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.title is string && request.resource.data.title.size() < 200
+        && request.resource.data.body is string && request.resource.data.body.size() < 50000;
+      // qualquer membro edita (corrigir acorde), mas não troca o dono
+      allow update: if team()
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.body.size() < 50000;
+      allow delete: if team() && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}

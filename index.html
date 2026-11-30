@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cifras</title>
+<meta name="description" content="Editor de cifras com exportação em PDF">
+<meta name="theme-color" content="#ff6600">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">♯</span><b>Cifras</b><span id="chipMode" class="chip">Local</span></div>
+  <div class="actions">
+    <button id="btnNew" title="Nova cifra">＋ <span>Nova</span></button>
+    <button id="btnPaste" title="Colar uma cifra pronta e arrumar">Colar cifra</button>
+    <button id="btnPdf" class="primary" title="Baixar PDF A4">Exportar PDF</button>
+    <button id="btnLogin" hidden>Entrar</button>
+  </div>
+</header>
+
+<main class="app" id="app" data-tab="edit">
+  <aside class="list" id="paneList">
+    <input id="search" type="search" placeholder="Buscar cifra…" autocomplete="off">
+    <ul id="list"></ul>
+  </aside>
+
+  <section class="editor" id="paneEdit">
+    <div class="meta">
+      <label class="f grow">Música<input id="title" placeholder="Nome da música" autocomplete="off"></label>
+      <label class="f grow">Banda / artista<input id="artist" placeholder="Nome da banda ou artista" autocomplete="off"></label>
+      <label class="f key">Tom<input id="key" placeholder="C" autocomplete="off" maxlength="6"></label>
+    </div>
+
+    <div class="tools">
+      <div class="group" id="secBar" aria-label="Seções"></div>
+      <div class="group">
+        <button id="btnTimes" title="Marcar repetição">2x</button>
+        <button id="btnChordLine" title="Nova linha de acordes acima da linha atual">＋ acordes</button>
+      </div>
+      <div class="group">
+        <button id="trDown" title="Descer meio tom">−½</button>
+        <button id="trUp" title="Subir meio tom">+½</button>
+        <select id="selTo" title="Transpor para o tom…"><option value="">Transpor para…</option></select>
+      </div>
+    </div>
+    <div class="chordbar" id="chordBar" aria-label="Acordes do tom"></div>
+
+    <textarea id="body" spellcheck="false" autocapitalize="off" autocorrect="off" wrap="off"
+      placeholder="[VERSO 1]&#10;Em                    C&#10;Escreva o verso aqui"></textarea>
+
+    <div class="foot">
+      <label class="share"><input type="checkbox" id="chkShare" disabled> Compartilhar com a equipe</label>
+      <span id="status" class="muted"></span>
+      <span class="grow"></span>
+      <button id="btnDup">Duplicar</button>
+      <button id="btnDel" class="danger">Excluir</button>
+    </div>
+  </section>
+
+  <section class="preview" id="panePrev">
+    <div class="stage" id="stage"><div id="scaler"><div id="pages"></div></div></div>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="list">Cifras</button>
+  <button data-tab="edit" class="on">Editar</button>
+  <button data-tab="prev">Prévia</button>
+</nav>
+
+<dialog id="dlgPaste">
+  <form method="dialog">
+    <h2>Colar cifra pronta</h2>
+    <p class="muted">Cole o texto de qualquer cifra. O app acha título, artista e tom, marca as seções e deixa no formato do modelo.</p>
+    <textarea id="pasteBox" spellcheck="false" wrap="off" placeholder="Cole aqui…"></textarea>
+    <div class="row">
+      <button value="cancel">Cancelar</button>
+      <button id="pasteOk" value="ok" class="primary">Arrumar e criar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
